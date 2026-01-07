@@ -1,0 +1,19 @@
+services:
+  app-nerds:
+    build: .
+    image: nerds-patrimonio:latest
+    container_name: nerds-patrimonio-container
+    
+    ports:
+      - "8080:8080"
+    
+    volumes:
+      - ./data:/app/data
+    
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+    
+    restart: unless-stopped
